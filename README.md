@@ -22,15 +22,11 @@ SQL (SQLite), Python, Power BI (build guide)
 4. Prepared DAX measures and a report layout for Power BI
 
 ## 📸 Screenshots
-
-### Dashboard preview (made with Matplotlib, the target layout for Power BI)
-![Dashboard preview (made with Matplotlib, the target layout for Power BI)](screenshots/dashboard_preview.png)
-
-### Category query result
-![Category query result](screenshots/02_category_query.png)
-
-### Region query result
-![Region query result](screenshots/03_region_query.png)
+<img width="1445" height="803" alt="Screenshot 2026-12-28 223951" src="https://github.com/user-attachments/assets/15d1f534-8fcc-4690-906d-4685547f788e" />
+<img width="1183" height="852" alt="Screenshot 2026-12-28 224020" src="https://github.com/user-attachments/assets/0909fb9d-343e-498b-89d3-1f886cd65bb9" />
+<img width="1398" height="803" alt="Screenshot 2026-12-28 224046" src="https://github.com/user-attachments/assets/8ae9667c-25c3-4a5f-b546-767637a5fbaf" />
+<img width="1397" height="846" alt="Screenshot 2026-12-28 224104" src="https://github.com/user-attachments/assets/b2431ba4-1d80-4dc6-ac3b-cc39e7e41d06" />
+<img width="1441" height="302" alt="Screenshot 2026-12-28 224121" src="https://github.com/user-attachments/assets/bdb3e94f-d4c8-4877-ab1c-95d8587988ab" />
 
 ## 💡 Key Insights
 - Revenue ₹11.29 crore, profit ₹2.90 crore, margin 25.7%
