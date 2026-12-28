@@ -1,0 +1,156 @@
+### Q1: Basic SELECT / WHERE / ORDER BY / LIMIT - 10 largest orders
+ Order_ID  Product_ID  Quantity   Revenue
+ORD104111           5         3 141729.48
+ORD101440           5         3 141419.49
+ORD104846           5         3 141207.15
+ORD102822           5         3 140762.49
+ORD101141           5         3 140427.96
+ORD100235           5         3 140399.19
+ORD104627           5         3 140207.01
+ORD101601           5         3 140180.76
+ORD101169           5         3 139936.71
+ORD102343           5         3 139919.82
+
+### Q2: Headline KPIs (aggregate functions)
+ Orders  Total_Revenue  Total_Profit  Profit_Margin_Pct  Avg_Order_Value  Units_Sold  Customers
+   5000   112939283.11   29042278.19              25.71         22587.86       31484       1194
+
+### Q3: Revenue and profit by category (JOIN + GROUP BY)
+   Category  Orders     Revenue      Profit  Margin_Pct  Revenue_Share_Pct
+Electronics    1261 58892461.34 15070956.26       25.59              52.15
+  Furniture    1254 33170914.56  8611458.26       25.96              29.37
+    Apparel    1252 16864799.22  4322915.20       25.63              14.93
+ Stationery    1233  4011107.99  1036948.47       25.85               3.55
+
+### Q4: Top products by revenue
+      Product    Category  Units     Revenue     Profit
+       Laptop Electronics    834 35535304.22 9119696.86
+   Smartphone Electronics    898 18701488.35 4757007.61
+ Office Chair   Furniture   1592 12766539.11 3259286.72
+         Desk   Furniture    949 10797562.24 2812997.47
+    Bookshelf   Furniture   1554  9606813.21 2539174.07
+       Jacket     Apparel   1846  7354835.28 1884647.77
+Running Shoes     Apparel   1641  5411962.95 1373761.59
+   Headphones Electronics   1650  4655668.77 1194251.79
+      T-Shirt     Apparel   5381  4098000.99 1064505.84
+Printer Paper  Stationery   4863  1928183.66  505322.75
+Notebook Pack  Stationery   5163  1216441.89  309956.60
+      Pen Set  Stationery   5113   866482.44  221669.12
+
+### Q5: Regional performance (JOIN, HAVING)
+Region  Orders     Revenue  Avg_Order_Value  Margin_Pct
+  West    1518 34204728.14         22532.76       25.27
+ South    1296 29605565.99         22843.80       26.08
+ North    1179 26372780.98         22368.77       25.71
+  East    1007 22756208.00         22598.02       25.91
+
+### Q6: Monthly revenue trend with month-over-month growth (CTE + window function LAG)
+Year_Month    Revenue     Profit  MoM_Growth_Pct  Moving_Avg_3M
+   2025-01 6735969.11 1732120.56             NaN     6735969.11
+   2025-02 4436752.54 1187773.23          -34.13     5586360.83
+   2025-03 4870317.62 1304805.11            9.77     5347679.76
+   2025-04 5391646.72 1321468.10           10.70     4899572.29
+   2025-05 5013562.70 1298303.04           -7.01     5091842.35
+   2025-06 6173554.28 1634015.97           23.14     5526254.57
+   2025-07 6344134.83 1520149.00            2.76     5843750.60
+   2025-08 6604387.33 1691824.77            4.10     6374025.48
+   2025-09 5357729.13 1392407.54          -18.88     6102083.76
+   2025-10 8720222.45 2167336.72           62.76     6894112.97
+   2025-11 8731178.24 2237578.35            0.13     7603043.27
+   2025-12 8406410.22 2247827.30           -3.72     8619270.30
+
+### Q7: Quarterly revenue by year (conditional aggregation / pivot)
+Quarter    Rev_2025    Rev_2026
+     Q1 16043039.27 16939706.78
+     Q2 16578763.70 19213711.16
+     Q3 18306251.29         NaN
+     Q4 25857810.91         NaN
+
+### Q8: Rank products within each category (window function RANK)
+   Category       Product     Revenue  Rank_In_Category
+    Apparel        Jacket  7354835.28                 1
+    Apparel Running Shoes  5411962.95                 2
+    Apparel       T-Shirt  4098000.99                 3
+Electronics        Laptop 35535304.22                 1
+Electronics    Smartphone 18701488.35                 2
+Electronics    Headphones  4655668.77                 3
+  Furniture  Office Chair 12766539.11                 1
+  Furniture          Desk 10797562.24                 2
+  Furniture     Bookshelf  9606813.21                 3
+ Stationery Printer Paper  1928183.66                 1
+ Stationery Notebook Pack  1216441.89                 2
+ Stationery       Pen Set   866482.44                 3
+
+### Q9: Top 10 customers and their share of revenue (JOIN + subquery)
+Customer_ID       City Region  Orders   Revenue  Share_Pct
+      C0752  Ahmedabad   West       9 519180.42       0.46
+      C1186     Ranchi   East       8 402616.02       0.36
+      C1092   Dehradun  North       8 386765.68       0.34
+      C0014    Kolkata   East      10 351339.46       0.31
+      C0132  Ahmedabad   West      10 348712.64       0.31
+      C0371  Bengaluru  South       8 347535.75       0.31
+      C1197 Chandigarh  North       4 337046.46       0.30
+      C0077      Patna   East       9 335239.10       0.30
+      C0775    Roorkee  North      10 329140.24       0.29
+      C0495      Delhi  North       6 320491.73       0.28
+
+### Q10: Discount impact on quantity and margin
+ Discount_Pct  Orders  Avg_Qty  Margin_Pct     Revenue
+          0.0    2309     6.37       29.92 55927886.78
+          5.0     961     5.93       25.57 21401361.65
+         10.0     946     6.42       21.59 19806558.11
+         15.0     543     6.53       17.57 11116470.81
+         20.0     241     6.08       12.99  4687005.76
+
+### Q11: Payment method mix
+Payment_Method  Orders     Revenue  Order_Share_Pct
+           UPI    2016 46319413.52             40.3
+   Credit Card    1728 40135061.61             34.6
+          Cash     739 15957800.21             14.8
+   Net Banking     517 10527007.77             10.3
+
+### Q12: Weekday vs weekend performance
+Day_Type  Orders     Revenue  Avg_Order_Value
+ Weekday    3609 81789647.87         22662.69
+ Weekend    1391 31149635.24         22393.70
+
+### Q13: Cumulative (running) revenue by month (window SUM)
+Year_Month    Revenue  Cumulative_Revenue
+   2025-01 6735969.11          6735969.11
+   2025-02 4436752.54         11172721.65
+   2025-03 4870317.62         16043039.27
+   2025-04 5391646.72         21434685.99
+   2025-05 5013562.70         26448248.69
+   2025-06 6173554.28         32621802.97
+   2025-07 6344134.83         38965937.80
+   2025-08 6604387.33         45570325.13
+   2025-09 5357729.13         50928054.26
+   2025-10 8720222.45         59648276.71
+   2025-11 8731178.24         68379454.95
+   2025-12 8406410.22         76785865.17
+
+### Q14: Customer segmentation by lifetime revenue (CTE + CASE + NTILE)
+      Segment  Customers     Revenue  Revenue_Share_Pct
+Remaining 70%        834 46990183.15               41.6
+     Next 20%        240 36597098.00               32.4
+      Top 10%        120 29352001.96               26.0
+
+### Q15: Region x Category matrix of revenue (multi-table JOIN)
+Region    Category     Revenue
+  East Electronics 12072617.30
+  East   Furniture  6372034.14
+  East     Apparel  3486866.09
+  East  Stationery   824690.47
+ North Electronics 13574805.91
+ North   Furniture  7999977.14
+ North     Apparel  3833352.32
+ North  Stationery   964645.61
+ South Electronics 15479745.34
+ South   Furniture  8273735.94
+ South     Apparel  4931514.74
+ South  Stationery   920569.97
+
+### Q16: Products never sold in a region (LEFT JOIN / NOT EXISTS data-quality check)
+Empty DataFrame
+Columns: [Region, Product]
+Index: []

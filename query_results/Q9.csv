@@ -1,0 +1,11 @@
+Customer_ID,City,Region,Orders,Revenue,Share_Pct
+C0752,Ahmedabad,West,9,519180.42,0.46
+C1186,Ranchi,East,8,402616.02,0.36
+C1092,Dehradun,North,8,386765.68,0.34
+C0014,Kolkata,East,10,351339.46,0.31
+C0132,Ahmedabad,West,10,348712.64,0.31
+C0371,Bengaluru,South,8,347535.75,0.31
+C1197,Chandigarh,North,4,337046.46,0.3
+C0077,Patna,East,9,335239.1,0.3
+C0775,Roorkee,North,10,329140.24,0.29
+C0495,Delhi,North,6,320491.73,0.28
